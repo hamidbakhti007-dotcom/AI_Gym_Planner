@@ -17,14 +17,14 @@ export default function Navbar(){
          <span className="font-semibold text-lg ">GymAI</span>
         </Link>
         <nav>
-          {user ? (
+          {user ?  (
             <>
               <Link to="/profile">
                 <Button variant="ghost" size="sm">
                   My Plan
                 </Button>
               </Link>
-               <UserButton></UserButton>
+               <UserButton className="bg-(--color-accent)"></UserButton>
              </>
           ) : (
             <>

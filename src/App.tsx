@@ -13,7 +13,7 @@ import AuthProvider from './context/authContext';
 function Providers({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
   return (
-    <NeonAuthUIProvider
+    <NeonAuthUIProvider defaultTheme="dark"
       authClient={authClient}
       navigate={(path) => navigate(path)}
       Link={({ href, ...props }) => <RouterLink to={href} {...props} />}
