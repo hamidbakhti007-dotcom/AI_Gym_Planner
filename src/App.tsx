@@ -1,27 +1,44 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import type { ReactNode } from 'react';
+import { BrowserRouter, Routes, Route, useNavigate, Link as RouterLink } from 'react-router-dom';
 import Home from './pages/Home';
-import Onbording from './pages/Onboarding';
+import Onboarding from './pages/Onboarding';
 import Profile from './pages/Profile';
 import Auth from './pages/Auth';
 import Account from './pages/Account';
 import Navbar from './components/layout/Navbar';
+import { NeonAuthUIProvider } from '@neondatabase/neon-js/auth/react';
+import { authClient } from './lib/auth';
 
+function Providers({ children }: { children: ReactNode }) {
+  const navigate = useNavigate();
+  return (
+    <NeonAuthUIProvider
+      authClient={authClient}
+      navigate={(path) => navigate(path)}
+      Link={({ href, ...props }) => <RouterLink to={href} {...props} />}
+    >
+      {children}
+    </NeonAuthUIProvider>
+  );
+}
 
 function App() {
   return (
     <BrowserRouter>
-     <div className="min-h-screen flex flex-col">
-      <Navbar/>
-      <main className="flex-1">
-      <Routes>
-        <Route index element={<Home />} />
-        <Route path="/Onbording" element={<Onbording/>} />
-        <Route path="/profile" element={<Profile/>} />
-        <Route path="/Auth/:pathname" element={<Auth/>} />
-        <Route path="/Account/:pathname" element={<Account/>} />
-      </Routes>
-      </main>
-      </div>
+      <Providers>
+        <div className="min-h-screen flex flex-col">
+          <Navbar />
+          <main className="flex-1">
+            <Routes>
+              <Route index element={<Home />} />
+              <Route path="/onboarding" element={<Onboarding />} />
+              <Route path="/profile" element={<Profile />} />
+              <Route path="/auth/:pathname" element={<Auth />} />
+              <Route path="/account/:pathname" element={<Account />} />
+            </Routes>
+          </main>
+        </div>
+      </Providers>
     </BrowserRouter>
   );
 }
