@@ -8,6 +8,7 @@ import Account from './pages/Account';
 import Navbar from './components/layout/Navbar';
 import { NeonAuthUIProvider } from '@neondatabase/neon-js/auth/react';
 import { authClient } from './lib/auth';
+import AuthProvider from './context/authContext';
 
 function Providers({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
@@ -17,7 +18,9 @@ function Providers({ children }: { children: ReactNode }) {
       navigate={(path) => navigate(path)}
       Link={({ href, ...props }) => <RouterLink to={href} {...props} />}
     >
-      {children}
+      <AuthProvider>
+        {children}
+      </AuthProvider>
     </NeonAuthUIProvider>
   );
 }
