@@ -1,7 +1,11 @@
+import { AuthView } from "@neondatabase/neon-js/auth/react";
+import { useParams } from "react-router-dom";
+
 export default function Auth(){
+  const {pathname} = useParams()
  return(
   <div>
-   Auth page
+   <AuthView pathname={pathname}/>
  </div>
- )
+ );
 }
