@@ -1,9 +1,10 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import Home from './pages/home';
+import Home from './pages/Home';
 import Onbording from './pages/Onboarding';
-import Profile from './pages/profile';
+import Profile from './pages/Profile';
 import Auth from './pages/Auth';
 import Account from './pages/Account';
+import Navbar from './components/layout/Navbar';
 
 
 function App() {
