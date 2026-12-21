@@ -1,6 +1,7 @@
 export default function Profile(){
- return
+ return(
   <div>
   profile page
  </div>
+ )
 }

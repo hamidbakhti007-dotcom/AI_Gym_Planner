@@ -1,6 +1,7 @@
 export default function Auth(){
- return
+ return(
   <div>
    Auth page
  </div>
+ )
 }

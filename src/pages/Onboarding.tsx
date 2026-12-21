@@ -1,6 +1,7 @@
-export default function Ombording(){
- return
-  <div>
-  Ombording page
- </div>
+export default function Onboarding() {
+  return (
+    <div>
+      Onboarding page
+    </div>
+  );
 }

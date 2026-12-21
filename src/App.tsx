@@ -1,11 +1,20 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import  Home  from './pages/home';
+import Home from './pages/home';
+import Onbording from './pages/Onboarding';
+import Profile from './pages/profile';
+import Auth from './pages/Auth';
+import Account from './pages/Account';
+
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
         <Route index element={<Home />} />
+        <Route path="/Onbording" element={<Onbording/>} />
+        <Route path="/profile" element={<Profile/>} />
+        <Route path="/Auth/:pathname" element={<Auth/>} />
+        <Route path="/Account/:pathname" element={<Account/>} />
       </Routes>
     </BrowserRouter>
   );
