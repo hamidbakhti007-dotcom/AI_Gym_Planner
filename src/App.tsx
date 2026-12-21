@@ -9,6 +9,9 @@ import Account from './pages/Account';
 function App() {
   return (
     <BrowserRouter>
+     <div className="min-h-screen flex flex-col">
+      <Navbar/>
+      <main className="flex-1">
       <Routes>
         <Route index element={<Home />} />
         <Route path="/Onbording" element={<Onbording/>} />
@@ -16,6 +19,8 @@ function App() {
         <Route path="/Auth/:pathname" element={<Auth/>} />
         <Route path="/Account/:pathname" element={<Account/>} />
       </Routes>
+      </main>
+      </div>
     </BrowserRouter>
   );
 }
